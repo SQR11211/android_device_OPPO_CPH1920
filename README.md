@@ -5,7 +5,10 @@ Kernel source at https://github.com/oppo-source/A5S-8.1-kernel-source
 Modified from:https://github.com/ZG089/android_device_OPPO_CPH1909
 
 <hr />
-Data decryption and MTP functionality are not working, but I’ve left behind some libraries; you might try fixing it yourself.
+Data decryption is not working, but I've left behind some libraries; you might try fixing it yourself.
+MTP now works — fixed by switching `recovery/root/init.recovery.usb.rc` from the old FunctionFS
+path (`ffs.mtp`, manual `/dev/usb-ffs/mtp` mount) to ConfigFS-based MTP (`mtp.gs0`), and pointing
+`TW_MTP_DEVICE`/mass storage lun path at the ConfigFS gadget in `BoardConfig.mk`.
 About CPH1909 and CPH1920,they are same,but only one diffence is CPH1920 dosen't have fingerprint hardware.
  
 <hr />

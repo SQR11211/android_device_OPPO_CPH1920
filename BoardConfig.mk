@@ -70,7 +70,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 
 # Platform
-TARGET_BOARD_PLATFORM := default
+TARGET_BOARD_PLATFORM := mt6765
 
 # Recovery
 TARGET_USERIMAGES_USE_EXT4 := true
@@ -93,12 +93,20 @@ TW_HAS_DOWNLOAD_MODE := false
 TW_NO_REBOOT_BOOTLOADER := true
 
 # --- USB & MTP Fixes ---
-TW_MTP_DEVICE := /dev/mtp_usb
+# ConfigFS-based USB with FunctionFS MTP
 TW_EXCLUDE_DEFAULT_USB_INIT := true
-
+TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file
+# TW_USE_FSCRYPT_POLICY := 1   # [RouteB] disabled: no decryption, data kept unencrypted after format
 # --- Storage Fixes ---
 TW_NO_USB_STORAGE := false
 TW_EXTERNAL_STORAGE_PATH := /external_sd
 TW_USB_STORAGE_PATH := /usb_otg
 TW_INCLUDE_NTFS_3G := true
 TW_INCLUDE_FUSE_EXFAT := true
+# --- [Route B] No-decrypt: expose /data and Internal Storage after Format Data ---
+# Internal Storage physically lives at /data/media/0, so TWRP must be told
+# that the sdcard is emulated-on-data. After the user does "Format Data",
+# /data becomes plain (unencrypted) ext4 and both /data and Internal Storage
+# become fully readable/writable.
+RECOVERY_SDCARD_ON_DATA := true
+TW_INCLUDE_CRYPTO := false

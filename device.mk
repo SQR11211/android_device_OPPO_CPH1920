@@ -1,12 +1,12 @@
-#
-# Copyright (C) 2024 The Android Open Source Project
-# Copyright (C) 2024 SebaUbuntu's TWRP device tree generator
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-
 LOCAL_PATH := device/oppo/CPH1920
-# Force add MTP packages
-PRODUCT_PACKAGES += \
-    libmtp \
-    mtp_server
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware=mt6765 \
+    ro.board.platform=mt6765 \
+    ro.adb.secure=0 \
+    ro.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb \
+    sys.usb.configfs=1 \
+    sys.usb.ffs.aio_compat=1 \
+    sys.usb.controller=musb-hdrc

@@ -1,10 +1,38 @@
-#
-# Copyright (C) 2024 The Android Open Source Project
-# Copyright (C) 2024 SebaUbuntu's TWRP device tree generator
-#
-# SPDX-License-Identifier: Apache-2.0
-#
+# OrangeFox Recovery build variables for OPPO AX5s (CPH1920 / MT6765)
+export ALLOW_MISSING_DEPENDENCIES=true
+export LC_ALL=C
 
-add_lunch_combo omni_CPH1920-user
-add_lunch_combo omni_CPH1920-userdebug
-add_lunch_combo omni_CPH1920-eng
+export FOX_BUILD_DEVICE="CPH1920"
+export OF_MAINTAINER="SQR11211"
+export FOX_BUILD_TYPE="Unofficial"
+export FOX_TARGET_DEVICES="CPH1920,cph1920,OPPO6765_18510"
+
+# Display geometry (720x1520 19:9, waterdrop notch, rounded corners)
+export OF_SCREEN_H=2280
+export OF_STATUS_H=88
+export OF_STATUS_INDENT_LEFT=48
+export OF_STATUS_INDENT_RIGHT=48
+export OF_CLOCK_POS=1
+export OF_HIDE_NOTCH=0
+export OF_ALLOW_DISABLE_NAVBAR=0
+
+# Hardware & compatibility
+export OF_FLASHLIGHT_ENABLE=0
+export OF_TWRP_COMPATIBILITY_MODE=1
+export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
+export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
+export OF_DEFAULT_KEYMASTER_VERSION="3.0"
+export OF_NO_KEYMASTER_VER_4X=1
+export OF_QUICK_BACKUP_LIST="/boot;/data;"
+export OF_SKIP_MULTIUSER_FOLDERS_BACKUP=1
+
+# Recovery tools & addons (Official standard)
+export FOX_USE_BASH_SHELL=1
+export FOX_ASH_IS_BASH=1
+export FOX_USE_TAR_BINARY=1
+export FOX_USE_SED_BINARY=1
+export FOX_USE_XZ_UTILS=1
+export FOX_USE_ZSTD_BINARY=1
+export FOX_USE_NANO_EDITOR=1
+export FOX_USE_GREP_BINARY=1
+export FOX_ENABLE_APP_MANAGER=1

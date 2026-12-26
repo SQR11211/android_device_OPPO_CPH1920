@@ -1,0 +1,33 @@
+on init
+    mkdir /persist 0771 root root
+    export MC_AUTH_TOKEN_PATH /efs
+
+on fs
+    wait /dev/block/platform/bootdevice/by-name/persist
+    mount ext4 /dev/block/platform/bootdevice/by-name/persist /persist rw
+    start mobicore
+    start keymaster-3-0
+    start gatekeeper-1-0
+
+on property:twrp.decrypt.done=true
+    stop gatekeeper-1-0
+    stop keymaster-3-0
+    stop mobicore
+
+service mobicore /system/bin/mcDriverDaemon --P1 /persist -r /system/app/mcRegistry/020f0000000000000000000000000000.drbin -r /system/app/mcRegistry/05120000000000000000000000000000.drbin -r /system/app/mcRegistry/070b0000000000000000000000000000.drbin -r /system/app/mcRegistry/020b0000000000000000000000000000.drbin -r /system/app/mcRegistry/05070000000000000000000000000000.drbin -r /system/app/mcRegistry/030b0000000000000000000000000000.drbin -r /system/app/mcRegistry/030c0000000000000000000000000000.drbin -r /system/app/mcRegistry/07070000000000000000000000000000.drbin -r /system/app/mcRegistry/5020170115e016302017012521300000.drbin -r /system/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin -r /system/app/mcRegistry/030d0000000000000000000000000000.drbin -r /system/app/mcRegistry/09070000000000000000000000000000.drbin
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service keymaster-3-0 /system/bin/android.hardware.keymaster@3.0-service
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service gatekeeper-1-0 /system/bin/android.hardware.gatekeeper@1.0-service
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0

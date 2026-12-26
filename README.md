@@ -1,27 +1,19 @@
-# Android device tree for OPPO CPH1920 (CPH1920)
-Kernel source at https://github.com/oppo-source/A5S-8.1-kernel-source
+# OrangeFox Recovery R12.0 Device Tree for OPPO AX5s (`CPH1920`)
 
-<hr />
-Modified from:https://github.com/ZG089/android_device_OPPO_CPH1909
+Official-standard OrangeFox Recovery (`fox_12.1` / `R12.0`) device tree for **OPPO AX5s (`CPH1920`, MediaTek MT6765 / Helio P35)**, paired with [PixelExperience Plus 11](https://github.com/SQR11211/android_device_oppo_CPH1920_pe11) and [android_kernel_oppo_mt6765](https://github.com/SQR11211/android_kernel_oppo_mt6765).
 
-<hr />
-Data decryption is not working, but I've left behind some libraries; you might try fixing it yourself.
-MTP now works — fixed by switching `recovery/root/init.recovery.usb.rc` from the old FunctionFS
-path (`ffs.mtp`, manual `/dev/usb-ffs/mtp` mount) to ConfigFS-based MTP (`mtp.gs0`), and pointing
-`TW_MTP_DEVICE`/mass storage lun path at the ConfigFS gadget in `BoardConfig.mk`.
-About CPH1909 and CPH1920,they are same,but only one diffence is CPH1920 dosen't have fingerprint hardware.
- 
-<hr />
-### Device specifications
+## Verified Features (Official Checklist)
+- **Display & Layout**: 720x1520 (19:9) exact 1:1 theme scaling (`OF_SCREEN_H=2280`, `0.666667x`), waterdrop notch & rounded corner clearance (`OF_STATUS_H=88`, `OF_STATUS_INDENT_LEFT/RIGHT=48`, `OF_CLOCK_POS=1`), screen timeout & dim-before-sleep enabled.
+- **Brightness**: Hardware backlight `/sys/class/leds/lcd-backlight/brightness` (`max=2047`), default set to **70%** (`TW_DEFAULT_BRIGHTNESS=1433`), slider verified live.
+- **Hardware FDE Decryption**: Automatic & passphrase-protected FDE decryption via Trustonic TEE (`mcDriverDaemon`) + native Android 12.1 `android.hardware.keymaster@3.0-service` + `android.hardware.gatekeeper@1.0-service` + `keystore2` -> `/dev/block/dm-0` mounted on `/data` and `/sdcard`.
+- **USB / MTP / ADB / Sideload / Fastbootd**: FunctionFS `ffs.mtp` + `ffs.adb` + `ffs.fastboot` over ConfigFS `musb-hdrc` with Windows MSFT100 OS Descriptor (verified live in Windows WPD as `CPH1920`).
+- **Backup & Restore**: Verified bit-exact SHA256 backup + digest to decrypted `/sdcard/Fox/BACKUPS/`.
+- **Partitions & Reboot**: Standard Android v2 `recovery.fstab` + `twrp.flags` (`/misc` -> `para` working natively for `adb reboot recovery` / Reboot menu; empty `/odm` removed; raw FDE `/metadata` set to `emmc`).
+- **Sensors & Tools**: CPU temperature (`thermal_zone1` `mtktscpu`), battery percentage/status, vibrator (`leds/vibrator`), touchscreen (`touchpanel-input`), and full OrangeFox toolset (`bash`, `nano`, `tar`, `sed`, `xz`, `zstd`, `grep`, `magiskboot`, `resetprop`, `mke2fs`, `e2fsck`, `make_f2fs`, `mount.ntfs`, `exfat-fuse`, `sgdisk`, `zip`, `unzip`, `fastbootd`, `logcat`).
 
-| Device                  |         Oppo AX5S(CPH1920)                                    |
-| ----------------------: | :------------------------------------------------------------ |
-| SoC                     | MediaTek Helio P35 (MT6765)                                   |
-| CPU                     | 4x 2.3 GHz ARM Cortex-A53, 4x 1.8 GHz ARM Cortex-A53          |
-| GPU                     | PowerVR GE8320, 680 MHz                                       |
-| Memory                  | 2 GB, 3 GB, 4 GB, 933 MHz                                     |
-| Shipped Android version | 8.1                                                           |
-| Storage                 | 32 GB, 64 GB                                                  |
-| Battery                 | 4230 mAh, Li-Polymer                                          |
-| Dimensions              | 74.3 mm x 156.7 mm x 8.8 mm                                   |
-| Display                 | 6.2 in, IPS, 720 x 1520 pixels, 24 bit                        |
+## Build Instructions
+```bash
+source build/envsetup.sh
+lunch twrp_CPH1920-eng
+mka recoveryimage
+```

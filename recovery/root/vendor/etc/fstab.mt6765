@@ -1,0 +1,6 @@
+/dev/block/platform/bootdevice/by-name/system /system ext4 ro wait,recoveryonly
+/dev/block/platform/bootdevice/by-name/vendor /vendor ext4 ro wait,recoveryonly
+/dev/block/platform/bootdevice/by-name/cache /cache ext4 noatime,nosuid,nodev,noauto_da_alloc,discard wait,check
+/dev/block/platform/bootdevice/by-name/userdata /data ext4 noatime,nosuid,nodev,noauto_da_alloc,discard wait,check,quota,formattable,resize,forceencrypt=/dev/block/platform/bootdevice/by-name/metadata
+/dev/block/platform/bootdevice/by-name/persist /persist ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check
+/dev/block/platform/bootdevice/by-name/para /misc emmc defaults defaults
